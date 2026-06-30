@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Survival Guide | Creator Ecosystem</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS RESET & VARIABLES */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        :root {
+            --bg-color: #090b0e;
+            --card-bg: #12161f;
+            --card-border: #222b3c;
+            --accent-primary: #10b981; /* Neon Emerald */
+            --accent-secondary: #06b6d4; /* Cyber Cyan */
+            --accent-warn: #f59e0b; /* Amber */
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --text-dark: #6b7280;
+            --font-head: 'Outfit', -apple-system, sans-serif;
+            --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.6;
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--card-border);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-primary);
+        }
+        
+        /* LAYOUT & UTILITIES */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        section {
+            padding: 5rem 0;
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        .section-header {
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+        
+        .section-tag {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--accent-primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+        
+        .section-title {
+            font-family: var(--font-head);
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        
+        .accent-gradient {
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* BUTTONS */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.75rem;
+            border-radius: 8px;
+            font-family: var(--font-head);
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+            color: #000;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--card-border);
+        }
+        
+        .btn-secondary:hover {
+            border-color: var(--accent-primary);
+            background: rgba(16, 185, 129, 0.05);
+        }
+        
+        /* STICKY NAV */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(9, 11, 14, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 4rem;
+        }
+        
+        .logo {
+            font-family: var(--font-head);
+            font-weight: 800;
+            font-size: 1.25rem;
+            letter-spacing: -0.03em;
+            text-decoration: none;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            box-shadow: 0 0 8px var(--accent-primary);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        /* 1. HERO - THE TRUTH */
+        #truth {
+            padding-top: 8rem;
+            padding-bottom: 8rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Background glow elements */
+        #truth::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.08) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+        }
+        
+        #truth::after {
+            content: '';
+            position: absolute;
+            bottom: -10%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.05) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .hero-title {
+            font-family: var(--font-head);
+            font-size: 3.25rem;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.04em;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-subhead {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            background: rgba(22, 28, 39, 0.8);
+            border: 1px solid var(--card-border);
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+        
+        .hero-badge-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-warn);
+            box-shadow: 0 0 6px var(--accent-warn);
+        }
+
+        /* 2. THE CONTROL PROBLEM */
+        .control-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .control-text p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+        
+        .control-text strong {
+            color: var(--text-main);
+        }
+
+        /* Comparison Graphic SVG / CSS Card */
+        .comparison-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            position: relative;
+        }
+        
+        .comp-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        .comp-item:last-child {
+            border-bottom: none;
+        }
+        
+        .comp-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .comp-title {
+            font-family: var(--font-head);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        .comp-badge {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        .comp-badge-secure {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-primary);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        
+        .comp-badge-fragile {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--accent-warn);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+        
+        .comp-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* 3. HARDWARE REALITY */
+        .hardware-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 3rem;
+        }
+        
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+        
+        th, td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        th {
+            font-family: var(--font-head);
+            font-weight: 600;
+            color: var(--text-main);
+            background: rgba(18, 22, 31, 0.5);
+        }
+        
+        tr:hover td {
+            background: rgba(22, 28, 39, 0.3);
+        }
+        
+        .gpu-badge {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            background: #1e293b;
+            color: #e2e8f0;
+            display: inline-block;
+        }
+        
+        .stack-box {
+            background: linear-gradient(135deg, rgba(18,22,31,1) 0%, rgba(22,28,39,1) 100%);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.75rem;
+        }
+        
+        .stack-box h4 {
+            font-family: var(--font-head);
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .stack-box h4::before {
+            content: '⚙️';
+            font-size: 1.1rem;
+        }
+        
+        .stack-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .stack-list li {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        
+        .stack-list strong {
+            color: var(--text-main);
+        }
+        
+        /* Interactive Calculator Widget */
+        .calculator-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+        }
+        
+        .calculator-card h4 {
+            font-family: var(--font-head);
+            font-size: 1.2rem;
+            margin-bottom: 1.25rem;
+            color: var(--text-main);
+        }
+        
+        .calc-vram-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .vram-btn {
+            background: #181d27;
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 0.5rem;
+            font-family: var(--font-mono);
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+        
+        .vram-btn:hover {
+            border-color: var(--accent-primary);
+            color: var(--text-main);
+        }
+        
+        .vram-btn.active {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+        
+        .calc-result-box {
+            background: rgba(9, 11, 14, 0.5);
+            border-radius: 8px;
+            padding: 1rem;
+            min-height: 80px;
+        }
+        
+        .calc-result-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        
+        .calc-result-text strong {
+            color: var(--text-main);
+        }
+
+        /* Interactive Cost Comparison Widget */
+        .cost-calculator {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .cost-calculator h4 {
+            font-family: var(--font-head);
+            font-size: 1.2rem;
+            margin-bottom: 1.25rem;
+            color: var(--text-main);
+        }
+        
+        .slider-group {
+            margin-bottom: 1.25rem;
+        }
+        
+        .slider-label-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .slider-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        
+        .slider-val {
+            font-family: var(--font-mono);
+            font-weight: bold;
+            color: var(--accent-secondary);
+        }
+        
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            background: var(--card-border);
+            border-radius: 3px;
+            outline: none;
+            -webkit-appearance: none;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--accent-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        input[type="range"]::-webkit-slider-thumb:hover {
+            box-shadow: 0 0 8px var(--accent-secondary);
+        }
+        
+        .cost-outputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .cost-card {
+            background: rgba(9, 11, 14, 0.6);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .cost-card.highlight {
+            border-color: var(--accent-primary);
+            background: rgba(16, 185, 129, 0.03);
+        }
+        
+        .cost-card-title {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+        
+        .cost-card-price {
+            font-family: var(--font-mono);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        
+        .cost-card.highlight .cost-card-price {
+            color: var(--accent-primary);
+        }
+        
+        .cost-savings-alert {
+            font-size: 0.8rem;
+            color: var(--accent-primary);
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        /* 4. THE LADDER */
+        .ladder-note {
+            background: rgba(245, 158, 11, 0.05);
+            border-left: 3px solid var(--accent-warn);
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        
+        .ladder-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .ladder-step {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            position: relative;
+        }
+        
+        .step-num {
+            font-family: var(--font-mono);
+            font-size: 2rem;
+            font-weight: 700;
+            color: rgba(16, 185, 129, 0.15);
+            position: absolute;
+            top: 0.75rem;
+            right: 1.25rem;
+        }
+        
+        .step-title {
+            font-family: var(--font-head);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+        
+        .step-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        
+        /* Template Generator Widget */
+        .template-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+        
+        .template-card h4 {
+            font-family: var(--font-head);
+            font-size: 1.2rem;
+            margin-bottom: 1.25rem;
+            color: var(--text-main);
+        }
+        
+        .input-fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+        
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+        
+        .input-group label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        
+        .input-group input {
+            background: #181d27;
+            border: 1px solid var(--card-border);
+            border-radius: 6px;
+            padding: 0.6rem 0.8rem;
+            color: var(--text-main);
+            font-family: var(--font-body);
+            outline: none;
+            transition: var(--transition);
+        }
+        
+        .input-group input:focus {
+            border-color: var(--accent-primary);
+        }
+        
+        .template-preview {
+            background: rgba(9, 11, 14, 0.6);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            padding: 1.25rem;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            white-space: pre-wrap;
+            min-height: 180px;
+            margin-bottom: 1rem;
+        }
+        
+        .copy-success {
+            font-size: 0.85rem;
+            color: var(--accent-primary);
+            display: none;
+            align-items: center;
+            gap: 0.3rem;
+            margin-top: 0.5rem;
+        }
+
+        /* 5. TONIGHT */
+        .tonight-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .checklist-progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background: var(--card-border);
+            border-radius: 4px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+        
+        .checklist-progress-bar {
+            height: 100%;
+            background: linear-gradient(95deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+            width: 0%;
+            transition: var(--transition);
+        }
+        
+        .checklist-item {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .checklist-item:hover {
+            border-color: rgba(16, 185, 129, 0.4);
+        }
+        
+        .checklist-item.checked {
+            border-color: var(--accent-primary);
+            background: rgba(16, 185, 129, 0.02);
+        }
+        
+        .checklist-checkbox {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            border: 2px solid var(--card-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 0.2rem;
+            transition: var(--transition);
+        }
+        
+        .checklist-item.checked .checklist-checkbox {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+        }
+        
+        .checklist-item.checked .checklist-checkbox::after {
+            content: '✓';
+            color: #000;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .checklist-content h5 {
+            font-family: var(--font-head);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+        
+        .checklist-content p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* 6. THE LANDSCAPE */
+        .landscape-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .landscape-text {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+        
+        .landscape-quote {
+            border-left: 4px solid var(--accent-secondary);
+            padding-left: 1.5rem;
+            margin: 2rem 0;
+            text-align: left;
+            font-style: italic;
+            font-size: 1.15rem;
+            color: var(--text-main);
+        }
+        
+        .opinion-badge {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-dark);
+            margin-top: 1rem;
+            display: block;
+        }
+
+        /* 7. RESOURCES */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+        
+        .resource-col h5 {
+            font-family: var(--font-head);
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 0.5rem;
+        }
+        
+        .resource-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .resource-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            transition: var(--transition);
+            display: inline-block;
+        }
+        
+        .resource-links a:hover {
+            color: var(--accent-primary);
+            transform: translateX(3px);
+        }
+
+        /* FOOTER & SOURCING */
+        footer {
+            padding: 3rem 0;
+            border-top: 1px solid var(--card-border);
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            background: #06080b;
+        }
+        
+        .footnotes {
+            max-width: 800px;
+            margin: 0 auto 2rem auto;
+            text-align: left;
+            border-top: 1px dashed var(--card-border);
+            padding-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .footnote {
+            font-size: 0.75rem;
+            color: var(--text-dark);
+            line-height: 1.4;
+        }
+        
+        .footnote a {
+            color: var(--text-muted);
+            text-decoration: underline;
+        }
+        
+        .footnote a:hover {
+            color: var(--accent-primary);
+        }
+        
+        .back-to-top {
+            margin-top: 1.5rem;
+            background: transparent;
+            border: 1px solid var(--card-border);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .back-to-top:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 900px) {
+            .control-grid, .hardware-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .hero-title {
+                font-size: 2.25rem;
+            }
+            .hero-subhead {
+                font-size: 1rem;
+            }
+            .nav-links {
+                display: none; /* Keep minimal for mobile, scroll to top on logo click */
+            }
+            .input-fields {
+                grid-template-columns: 1fr;
+            }
+            section {
+                padding: 3.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STICKY NAV -->
+    <nav>
+        <div class="container nav-container">
+            <a href="#" class="logo">AI Survival Guide</a>
+            <div class="nav-links">
+                <a href="#truth">The Truth</a>
+                <a href="#control">The Control Problem</a>
+                <a href="#hardware">Hardware Reality</a>
+                <a href="#ladder">The Ladder</a>
+                <a href="#tonight">Tonight</a>
+                <a href="#resources">Resources</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. THE TRUTH (Hero) -->
+    <section id="truth">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="hero-badge-dot"></span>
+                    <span>Confession: I built an AI code indexer and earned $0.</span>
+                </div>
+                <h1 class="hero-title">
+                    The <span class="accent-gradient">Cloud API Trap</span> is killing your developer margins.
+                </h1>
+                <p class="hero-subhead">
+                    I spent three weeks building an over-engineered local AI code-indexing agent. It was technical art. But it generated exactly zero dollars because the API tokens required to scan files exceeded the utility of the software itself<sup>[1]</sup>. I pivot-interviewed builders who are actually generating income. The lesson was brutal: pick one specific business problem, deploy with extreme cost efficiency, and own your tech stack.
+                </p>
+                <a href="#control" class="btn btn-primary">Read the Guide</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. THE CONTROL PROBLEM -->
+    <section id="control">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Access & Independence</span>
+                <h2 class="section-title">The Control Problem</h2>
+            </div>
+            
+            <div class="control-grid">
+                <div class="control-text">
+                    <p>
+                        Building a business on top of third-party proprietary APIs means you are renting your core infrastructure. In **July 2024**, OpenAI strictly blocked direct API access to developers in mainland China and Hong Kong<sup>[2]</sup>. When **DeepSeek** faced massive DDoS outages in **January 2025**, cloud-dependent APIs went dark globally<sup>[3]</sup>.
+                    </p>
+                    <p>
+                        Furthermore, strict data privacy regulations are changing the landscape. U.S. federal agencies like **NASA and the Navy** have banned DeepSeek on devices due to data security concerns with remote cloud endpoints<sup>[4]</sup>.
+                    </p>
+                    <p>
+                        If your application depends on a single cloud link, you are vulnerable to region locks, cyberattacks, and security policies. Understanding **local open-weights hosting** is no longer a hobby—it's an operational safety valve.
+                    </p>
+                </div>
+                
+                <div class="comparison-card">
+                    <div class="comp-item">
+                        <div class="comp-item-header">
+                            <span class="comp-title">Open Weights (MIT / Apache 2)</span>
+                            <span class="comp-badge comp-badge-secure">Independent</span>
+                        </div>
+                        <p class="comp-desc">Models like Qwen 2.5 Coder 32B run locally. Your code, client data, and server latency are completely under your lock and key.</p>
+                    </div>
+                    <div class="comp-item">
+                        <div class="comp-item-header">
+                            <span class="comp-title">Proprietary Cloud APIs</span>
+                            <span class="comp-badge comp-badge-fragile">Rented Access</span>
+                        </div>
+                        <p class="comp-desc">Subject to immediate region bans (July 2024), cyber outages (January 2025), and data leak risks that block enterprise sales.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. HARDWARE REALITY -->
+    <section id="hardware">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Specifications</span>
+                <h2 class="section-title">Hardware Reality</h2>
+            </div>
+            
+            <div class="hardware-grid">
+                <div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Hardware / VRAM Tier</th>
+                                    <th>Runs Locally (4-bit Quantized)</th>
+                                    <th>API / Cloud Access Required</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="gpu-badge">8GB - 16GB VRAM</span><br>RTX 3060/4060, Mac 16GB</td>
+                                    <td>**Qwen 2.5 7B** / **GLM-4-9B** / **DeepSeek-R1-Distill-7B**</td>
+                                    <td>Flagship reasoning, large context runs.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="gpu-badge">24GB VRAM</span><br>RTX 3090/4090, Mac 24GB+</td>
+                                    <td>**Qwen 2.5 Coder 32B** / **R1-Distill-32B** (fits in ~20GB)</td>
+                                    <td>Deep multi-expert flagship evaluation.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="gpu-badge">48GB VRAM</span><br>2x RTX 3090/4090</td>
+                                    <td>**Llama 3.3 70B** / **Qwen 2.5 72B** (requires ~40GB VRAM)</td>
+                                    <td>Massive cluster weights.</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="gpu-badge">Enterprise Cluster</span><br>8x A100/H100</td>
+                                    <td>**DeepSeek-R1 671B** (Requires ~400GB+ VRAM)</td>
+                                    <td>Direct local setup (Use Cloud API for Dev).</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- VRAM Calculator Widget -->
+                    <div class="calculator-card">
+                        <h4>🔍 local hardware diagnostics</h4>
+                        <div class="calc-vram-selector">
+                            <button class="vram-btn active" onclick="selectVram(8, this)">8 GB</button>
+                            <button class="vram-btn" onclick="selectVram(16, this)">16 GB</button>
+                            <button class="vram-btn" onclick="selectVram(24, this)">24 GB</button>
+                            <button class="vram-btn" onclick="selectVram(48, this)">48 GB</button>
+                            <button class="vram-btn" onclick="selectVram(80, this)">80 GB+</button>
+                        </div>
+                        <div class="calc-result-box">
+                            <p class="calc-result-text" id="vram-result">
+                                **VRAM Tier: 8 GB**<br>
+                                Fits small, highly optimized models like **Qwen 2.5 7B** or **GLM-4-9B** quantized at 4-bit (requiring ~5-6GB VRAM)<sup>[5]</sup>. Ideal for offline document organization, simple script writing, and local testing.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="stack-box" style="margin-bottom: 2rem;">
+                        <h4>The Creator's Hybrid Stack</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">
+                            To optimize both speed and cost, developers build hybrid workflows rather than choosing a false binary of local-only or cloud-only:
+                        </p>
+                        <ul class="stack-list">
+                            <li>🛠️ **Local Assistant:** Run **Qwen 2.5 Coder 32B** (69.6% SWE-bench score<sup>[6]</sup>) on a local RTX 3090 for zero-cost codebase indexing, autocomplete, and simple script generation.</li>
+                            <li>☁️ **Cloud Reasoning:** Trigger **DeepSeek R1** or **Claude 3.5 Sonnet** via API only for complex logic, multi-file architectural refactoring, or critical production tasks.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Cost Comparison Widget -->
+                    <div class="cost-calculator">
+                        <h4>💵 API Token Cost Estimator</h4>
+                        <div class="slider-group">
+                            <div class="slider-label-box">
+                                <span class="slider-label">Input Tokens (per Month)</span>
+                                <span class="slider-val" id="input-val">10M</span>
+                            </div>
+                            <input type="range" id="input-tokens" min="1" max="50" value="10" oninput="calculateCosts()">
+                        </div>
+                        <div class="slider-group">
+                            <div class="slider-label-box">
+                                <span class="slider-label">Output Tokens (per Month)</span>
+                                <span class="slider-val" id="output-val">4M</span>
+                            </div>
+                            <input type="range" id="output-tokens" min="1" max="20" value="4" oninput="calculateCosts()">
+                        </div>
+                        
+                        <div class="cost-outputs">
+                            <div class="cost-card">
+                                <div class="cost-card-title">Claude 3.5 Sonnet<sup>[7]</sup></div>
+                                <div class="cost-card-price" id="cost-claude">$90.00</div>
+                            </div>
+                            <div class="cost-card">
+                                <div class="cost-card-title">GPT-4o<sup>[8]</sup></div>
+                                <div class="cost-card-price" id="cost-gpt">$65.00</div>
+                            </div>
+                            <div class="cost-card highlight">
+                                <div class="cost-card-title">DeepSeek R1 API<sup>[9]</sup></div>
+                                <div class="cost-card-price" id="cost-ds">$14.26</div>
+                                <div class="cost-savings-alert" id="cost-savings">Save ~84%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. THE LADDER -->
+    <section id="ladder">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Case Study</span>
+                <h2 class="section-title">The Action Ladder</h2>
+            </div>
+            
+            <div class="ladder-note">
+                <strong>⚠️ Disclaimer:</strong> The following week-by-week timeline is an illustrative scenario representing successful developer paths. Actual results are not guaranteed and depend heavily on local markets, professional experience, and technical execution.
+            </div>
+            
+            <div class="ladder-steps">
+                <div class="ladder-step">
+                    <span class="step-num">01</span>
+                    <div class="step-title">Week 1: Local Stack Setup</div>
+                    <p class="step-desc">Install Ollama. Boot Qwen 2.5 Coder locally. Automate one boring personal workflow (e.g. email draft sorting or script filing) to understand local throughput limitations.</p>
+                </div>
+                <div class="ladder-step">
+                    <span class="step-num">02</span>
+                    <div class="step-title">Week 2: Target Small Verticals</div>
+                    <p class="step-desc">Research local businesses handling sensitive client data (e.g. independent accounting firms, real estate agencies, local medical clinics) where public cloud AI is blocked due to compliance.</p>
+                </div>
+                <div class="ladder-step">
+                    <span class="step-num">03</span>
+                    <div class="step-title">Week 3: Build an Offline Prototype</div>
+                    <p class="step-desc">Assemble a secure local prototype running a 7B/9B model that index-searches a folder of client files offline. No internet required, no data leak risk.</p>
+                </div>
+                <div class="ladder-step">
+                    <span class="step-num">04</span>
+                    <div class="step-title">Week 4: Cold Outreach</div>
+                    <p class="step-desc">Reach out to 20 local business owners. Do not pitch complex architectures—pitch data safety, zero recurring API licenses, and offline-first automation.</p>
+                </div>
+            </div>
+            
+            <!-- Template Generator Widget -->
+            <div class="template-card">
+                <h4>📨 Secure Local AI Cold Pitch Generator</h4>
+                <div class="input-fields">
+                    <div class="input-group">
+                        <label for="client-biz">Client Business Type</label>
+                        <input type="text" id="client-biz" value="Accounting Firm" oninput="updateTemplate()">
+                    </div>
+                    <div class="input-group">
+                        <label for="process-name">Manual Process to Automate</label>
+                        <input type="text" id="process-name" value="tax document filing" oninput="updateTemplate()">
+                    </div>
+                </div>
+                <div class="template-preview" id="template-preview">Loading preview...</div>
+                <button class="btn btn-primary" onclick="copyTemplate()">Copy Pitch Template</button>
+                <div class="copy-success" id="copy-status">
+                    <span>✓ Template copied to clipboard!</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. TONIGHT -->
+    <section id="tonight">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Immediate Actions</span>
+                <h2 class="section-title">Tonight's Action Plan</h2>
+            </div>
+            
+            <div class="tonight-container">
+                <div class="checklist-progress-bar-container">
+                    <div class="checklist-progress-bar" id="chk-progress"></div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleChecklist(0, this)">
+                    <div class="checklist-checkbox"></div>
+                    <div class="checklist-content">
+                        <h5>1. Install Ollama and Download GLM-4-9B or Qwen 2.5 7B</h5>
+                        <p>Open your terminal, run <code>ollama run qwen2.5:7b</code>. Verify that a quantized model boots on your system RAM or VRAM in seconds.</p>
+                    </div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleChecklist(1, this)">
+                    <div class="checklist-checkbox"></div>
+                    <div class="checklist-content">
+                        <h5>2. Map a Manual Process</h5>
+                        <p>Identify one repetitive text-based task you or a local business friend does weekly. Don't build a chatbot—write a Python script that takes a file, runs it through the local model, and outputs a formatted result.</p>
+                    </div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleChecklist(2, this)">
+                    <div class="checklist-checkbox"></div>
+                    <div class="checklist-content">
+                        <h5>3. Draft a Target Client List</h5>
+                        <p>List three local businesses in your area handling high-volume text tasks (law firms, real estate agents, doctors' offices) and look up their founder's LinkedIn profile.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. THE LANDSCAPE -->
+    <section id="landscape">
+        <div class="container">
+            <div class="landscape-content">
+                <div class="section-header">
+                    <span class="section-tag">Industry Shifts</span>
+                    <h2 class="section-title">The Career Transition</h2>
+                </div>
+                <div class="landscape-text">
+                    <p>
+                        The AI job market is splitting. Global data shows robust growth in AI engineering roles—with AI-exposed positions growing **8 times faster** than the general market<sup>[10]</sup>. But there is a catch: entry-level roles exposed to AI are **7 times more likely** to demand senior-level skills like system design, strategic planning, and security compliance compared to non-exposed sectors<sup>[11]</sup>.
+                    </p>
+                    <p>
+                        Why? Because basic scriptwriting and prompt-writing are being automated by AI. The developers who command premiums in this market are not the ones copying and pasting prompts; they are the architects who know how to design data-secure, cost-controlled hybrid AI pipelines.
+                    </p>
+                    <div class="landscape-quote">
+                        "The future of development is no longer about writing code. It is about orchestrating agents, managing data flow limits, and configuring local offline systems that run on client assets."
+                        <span class="opinion-badge">— Creator's Industry Extrapolation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. RESOURCES -->
+    <section id="resources">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Curated Links</span>
+                <h2 class="section-title">Developer Resource Vault</h2>
+            </div>
+            
+            <div class="resources-grid">
+                <div class="resource-col">
+                    <h5>Start Here</h5>
+                    <ul class="resource-links">
+                        <li><a href="https://ollama.com" target="_blank" rel="noopener">Ollama.com</a></li>
+                        <li><a href="https://github.com/ggerganov/llama.cpp" target="_blank" rel="noopener">llama.cpp Repository</a></li>
+                    </ul>
+                </div>
+                <div class="resource-col">
+                    <h5>Download Models</h5>
+                    <ul class="resource-links">
+                        <li><a href="https://huggingface.co/Qwen" target="_blank" rel="noopener">Qwen Model Hugs</a></li>
+                        <li><a href="https://huggingface.co/THUDM/glm-4-9b" target="_blank" rel="noopener">GLM-4-9B HuggingFace</a></li>
+                        <li><a href="https://huggingface.co/deepseek-ai" target="_blank" rel="noopener">DeepSeek Official weights</a></li>
+                    </ul>
+                </div>
+                <div class="resource-col">
+                    <h5>Learn More</h5>
+                    <ul class="resource-links">
+                        <li><a href="https://www.swebench.com/" target="_blank" rel="noopener">SWE-bench Leaderboard</a></li>
+                        <li><a href="https://pwcresearch.com" target="_blank" rel="noopener">PwC AI Jobs Report</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="text-align: center;">
+                <button class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">▲</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER & FOOTNOTES -->
+    <footer>
+        <div class="container">
+            <div class="footnotes">
+                <div class="footnote">[1] Calculated based on $15.00 per 1M output tokens for Claude 3.5 Sonnet.</div>
+                <div class="footnote">[2] OpenAI blocked API access to China and Hong Kong starting July 9, 2024. Source: OpenAI Platform Policy / Media Reports.</div>
+                <div class="footnote">[3] Coordinated reflection DDoS attacks targeted DeepSeek endpoints in late January 2025. Source: Radware & TechTarget.</div>
+                <div class="footnote">[4] NASA, Navy, and other federal agencies banned the install of DeepSeek on government devices in 2025/2026. Source: Federal Directives.</div>
+                <div class="footnote">[5] VRAM estimates based on Q4_K_M GGUF format benchmarks for consumer hardware.</div>
+                <div class="footnote">[6] Qwen 2.5 Coder 32B Instruct achieved 69.6% on SWE-bench Verified. Source: Alibaba Qwen Team.</div>
+                <div class="footnote">[7] Claude 3.5 Sonnet Pricing: $3.00 input / $15.00 output per 1M tokens. Source: Anthropic console.</div>
+                <div class="footnote">[8] GPT-4o Pricing: $2.50 input / $10.00 output per 1M tokens. Source: OpenAI pricing table.</div>
+                <div class="footnote">[9] DeepSeek R1 Pricing: $0.55 input (cache miss) / $2.19 output per 1M tokens. Source: DeepSeek platform.</div>
+                <div class="footnote">[10] PwC Global AI Jobs Barometer / LinkedIn Economic Graph (June 2026 data).</div>
+                <div class="footnote">[11] Entry-level AI exposure senior skills requirement multipliers. Source: PwC Jobs Barometer.</div>
+            </div>
+            <p>© 2026 AI Survival Guide. Built for developers reclaiming their margins. Verified June 30, 2026.</p>
+        </div>
+    </footer>
+
+    <script>
+        /* INTERACTIVE WIDGET 1: VRAM HARDWARE CALCULATOR */
+        function selectVram(vram, element) {
+            // Remove active classes
+            document.querySelectorAll('.vram-btn').forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+            
+            const resultBox = document.getElementById('vram-result');
+            let content = '';
+            
+            switch(vram) {
+                case 8:
+                    content = `**VRAM Tier: 8 GB**<br>Fits small, highly optimized models like **Qwen 2.5 7B** or **GLM-4-9B** quantized at 4-bit (requiring ~5-6GB VRAM)<sup>[5]</sup>. Ideal for offline document organization, simple script writing, and local testing.`;
+                    break;
+                case 16:
+                    content = `**VRAM Tier: 16 GB**<br>Fits **Qwen 2.5 14B** or **R1-Distill-14B** quantized at 4-bit (requiring ~10GB VRAM)<sup>[5]</sup>. Perfect for developers running local IDE integrations, structured JSON formatting tasks, and high-speed offline database queries.`;
+                    break;
+                case 24:
+                    content = `**VRAM Tier: 24 GB**<br>Runs **Qwen 2.5 Coder 32B** or **R1-Distill-32B** quantized at 4-bit (~20GB VRAM)<sup>[5]</sup>. This is the **sweet spot for independent builders**. You can run a coding model with 92.7% HumanEval Pass@1 locally with very low latency.`;
+                    break;
+                case 48:
+                    content = `**VRAM Tier: 48 GB (Dual 24GB GPUs)**<br>Fits flagship models like **Llama 3.3 70B** or **Qwen 2.5 72B** quantized at 4-bit (requiring ~40GB VRAM)<sup>[5]</sup>. Provides professional-grade multilingual reasoning, deep logic reasoning, and code refactoring on your own metal.`;
+                    break;
+                case 80:
+                    content = `**VRAM Tier: 80 GB+ (Enterprise/Cloud)**<br>Runs **Mistral Large 2 (123B)** locally at 4-bit (~70GB VRAM)<sup>[5]</sup>. Note that full flagship models like **DeepSeek-R1 671B** require ~400GB+ VRAM under 4-bit, meaning they require multi-GPU setups. Use the cloud API to prototype these, and offload smaller workflows locally.`;
+                    break;
+            }
+            
+            // Format bold text
+            resultBox.innerHTML = content.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+        }
+
+        /* INTERACTIVE WIDGET 2: API TOKEN COST ESTIMATOR */
+        function calculateCosts() {
+            const inputVal = parseInt(document.getElementById('input-tokens').value);
+            const outputVal = parseInt(document.getElementById('output-tokens').value);
+            
+            document.getElementById('input-val').innerText = inputVal + 'M';
+            document.getElementById('output-val').innerText = outputVal + 'M';
+            
+            // Claude: $3/M input, $15/M output
+            const claudeCost = (inputVal * 3.00) + (outputVal * 15.00);
+            // GPT-4o: $2.50/M input, $10/M output
+            const gptCost = (inputVal * 2.50) + (outputVal * 10.00);
+            // DeepSeek R1: $0.55/M input, $2.19/M output
+            const dsCost = (inputVal * 0.55) + (outputVal * 2.19);
+            
+            document.getElementById('cost-claude').innerText = '$' + claudeCost.toFixed(2);
+            document.getElementById('cost-gpt').innerText = '$' + gptCost.toFixed(2);
+            document.getElementById('cost-ds').innerText = '$' + dsCost.toFixed(2);
+            
+            const savings = ((1 - (dsCost / claudeCost)) * 100).toFixed(0);
+            document.getElementById('cost-savings').innerText = `Save ~${savings}% vs Sonnet`;
+        }
+
+        /* INTERACTIVE WIDGET 3: OUTREACH TEMPLATE GENERATOR */
+        function updateTemplate() {
+            const biz = document.getElementById('client-biz').value || '[Business Type]';
+            const process = document.getElementById('process-name').value || '[manual process]';
+            
+            const template = `Subject: Quick question about ${biz}’s manual sorting
+
+Hi [Name],
+
+I noticed that ${biz} handles a high volume of client files manually.
+
+Many firms are concerned about client privacy when using public tools like ChatGPT. I’ve built a secure, offline-first AI prototype that runs entirely on local hardware—keeping your client data 100% private.
+
+Would you be open to a 5-minute screencast showing how we can automate your ${process} with zero external cloud dependencies?
+
+Best,
+[Your Name]`;
+            
+            document.getElementById('template-preview').innerText = template;
+        }
+
+        function copyTemplate() {
+            const text = document.getElementById('template-preview').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const status = document.getElementById('copy-status');
+                status.style.display = 'inline-flex';
+                setTimeout(() => {
+                    status.style.display = 'none';
+                }, 3000);
+            });
+        }
+
+        /* INTERACTIVE WIDGET 4: TONIGHT CHECKLIST WITH LOCAL STORAGE */
+        let checklistState = [false, false, false];
+        
+        function loadChecklist() {
+            const savedState = localStorage.getItem('tonight-checklist');
+            if (savedState) {
+                checklistState = JSON.parse(savedState);
+            }
+            
+            const items = document.querySelectorAll('.checklist-item');
+            items.forEach((item, index) => {
+                if (checklistState[index]) {
+                    item.classList.add('checked');
+                } else {
+                    item.classList.remove('checked');
+                }
+            });
+            updateChecklistProgress();
+        }
+        
+        function toggleChecklist(index, element) {
+            checklistState[index] = !checklistState[index];
+            element.classList.toggle('checked');
+            localStorage.setItem('tonight-checklist', JSON.stringify(checklistState));
+            updateChecklistProgress();
+        }
+        
+        function updateChecklistProgress() {
+            const checkedCount = checklistState.filter(Boolean).length;
+            const progressPct = ((checkedCount / checklistState.length) * 100).toFixed(0);
+            document.getElementById('chk-progress').style.width = progressPct + '%';
+        }
+
+        // Initialize widgets
+        document.addEventListener('DOMContentLoaded', () => {
+            calculateCosts();
+            updateTemplate();
+            loadChecklist();
+        });
+    </script>
+</body>
+</html>
